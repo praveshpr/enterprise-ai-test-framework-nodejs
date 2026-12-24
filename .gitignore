@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+documents/
+package-lock.json
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Mobile Binaries
+apps/*.apk
+apps/*.ipa
+apps/*.app
+*.apk
+*.ipa
+
+# Reports, Artifacts & Logs
+reports/
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+blob-report/
+playwright/.cache/
+logs/
+*.log
+npm-debug.log*
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/

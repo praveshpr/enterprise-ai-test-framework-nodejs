@@ -1,0 +1,57 @@
+trigger:
+  branches:
+    include: [ main, develop ]
+
+parameters:
+  - name: testTag
+    displayName: 'Test Tag Filter'
+    type: string
+    default: '@smoke'
+  - name: skipNativeMobile
+    displayName: 'Skip Native Mobile Tests'
+    type: boolean
+    default: true
+  - name: skipSecurityScan
+    displayName: 'Skip OWASP ZAP Security Scan'
+    type: boolean
+    default: true
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: NodeTool@0
+    inputs: { versionSpec: '20.x' }
+    displayName: 'Setup Node.js 20'
+  - script: npm ci
+    displayName: 'Install Dependencies'
+  - script: npx playwright install --with-deps
+    displayName: 'Install Playwright Browsers'
+  - script: npx playwright test --grep "${{ parameters.testTag }}"
+    displayName: 'Execute Automated Test Suite'
+    continueOnError: true
+    env:
+      SKIP_NATIVE_MOBILE: ${{ parameters.skipNativeMobile }}
+      SKIP_SECURITY_SCAN: ${{ parameters.skipSecurityScan }}
+      TEST_TAG: ${{ parameters.testTag }}
+      SLACK_WEBHOOK_URL: $(SLACK_WEBHOOK_URL)
+      API_AUTH_TOKEN: $(API_AUTH_TOKEN)
+      ZAP_API_KEY: $(ZAP_API_KEY)
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: 'test-results/junit-results.xml'
+      testRunTitle: 'Enterprise Test Run (${{ parameters.testTag }})'
+  - script: npm run allure:generate || true
+    condition: always()
+    displayName: 'Generate Combined Allure Report'
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs: { PathtoPublish: 'reports', ArtifactName: 'individual-module-reports' }
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs: { PathtoPublish: 'playwright-report', ArtifactName: 'combined-playwright-report' }
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs: { PathtoPublish: 'allure-report', ArtifactName: 'combined-allure-report' }

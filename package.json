@@ -1,0 +1,43 @@
+{
+  "name": "enterprise-playwright-appium-llm-framework",
+  "version": "5.2.0",
+  "description": "Enterprise Playwright, Appium, Mobilewright & Security LLM-powered framework with dual-layer reporting & Slack pie chart notifications",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed",
+    "test:web": "npx playwright test tests/web-ui/",
+    "test:mobile-web": "npx playwright test tests/mobile-web/",
+    "test:mobile-native": "npx playwright test tests/mobile-native/",
+    "test:mobilewright": "npx playwright test tests/mobile-wright/",
+    "test:a11y-web": "npx playwright test tests/accessibility/web-accessibility.spec.js",
+    "test:a11y-mobile": "npx playwright test tests/accessibility/mobile-native-accessibility.spec.js",
+    "test:visual-web": "npx playwright test tests/visual/web-visual.spec.js",
+    "test:visual-mobile": "npx playwright test tests/visual/mobile-native-visual.spec.js",
+    "test:api": "npx playwright test tests/api/",
+    "test:security": "npx playwright test tests/security/",
+    "test:autonomous": "npx playwright test tests/autonomous/",
+    "test:smoke": "npx playwright test --grep \"@smoke\"",
+    "test:regression": "npx playwright test --grep \"@regression\"",
+    "test:team-a": "npx playwright test --grep \"@teamA\"",
+    "test:team-b": "npx playwright test --grep \"@teamB\"",
+    "test:team-c": "npx playwright test --grep \"@teamC\"",
+    "test:tag": "npx playwright test --grep",
+    "report": "npx playwright show-report",
+    "allure:generate": "npx allure generate ./allure-results --clean -o ./allure-report",
+    "allure:open": "npx allure open ./allure-report"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.9.1",
+    "@playwright/test": "^1.45.0",
+    "ajv": "^8.16.0",
+    "dotenv": "^16.4.5",
+    "webdriverio": "^8.38.0",
+    "winston": "^3.13.0"
+  },
+  "devDependencies": {
+    "allure-commandline": "^2.29.0",
+    "allure-playwright": "^3.0.0-beta.7"
+  }
+}
